@@ -78,7 +78,7 @@ function ikonKategori($nama) {
     <button class="menu-toggle" id="menuToggle" aria-label="Buka menu">☰</button>
     <nav class="nav" id="navMenu">
         <a class="active" href="index.php">Beranda</a>
-        <a href="#products.php">Produk</a>
+        <a href="produk.php">Produk</a>
         <a href="#kategori.php">Kategori</a>
         <a href="#about.php">Tentang</a>
     </nav>
@@ -179,7 +179,7 @@ function ikonKategori($nama) {
                                     <span class="stock">Stok: <?= (int)$item['stok'] ?></span>
                                 </div>
                                 <div class="product-buttons">
-                                    <a href="#" class="product-buy">Beli Sekarang</a>
+                                    <a href="checkout.php?id=<?= (int)$item['id_produk'] ?>" class="product-buy">Beli Sekarang</a>
                                     <a href="#" class="add-cart">Masukkan Keranjang</a>
                                 </div>
                         </article>
