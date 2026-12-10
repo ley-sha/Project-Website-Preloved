@@ -1,0 +1,32 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+     --pink: #e76591;
+    --pink-dark: #cf4f7c;
+    --pink-soft: #fde8ef;
+    --pink-pale: #fff5f8;
+    --text: #56323d;
+    --muted: #8a7078;
+    --white: #fff;
+    --shadow: 0 5px 18px rgba(194, 104, 135, .10);
+}
+
+html {
+    scroll-behavior: smooth;
+    background: var(--pink-pale);
+}
+body {
+    font-family: 'DM Sans', Arial, sans-serif;
+    color: var(--text);
+    background-color: #fff;
+}
+
+.checkout-product {
+    display: block;
+    align-items: center;
+    justify-content: center;
+}
