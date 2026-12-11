@@ -163,7 +163,7 @@ if (isset($_POST['register'])) {
 <div class="container">
 
     <h2>Daftar Akun ♡</h2>
-    <p>Buat akun dan mulai belanja di Preloved Store.</p>
+    <p>Buat akun dan mulai belanja di Sealoved Store.</p>
 
     <?php if ($pesan != "") { ?>
         <div class="pesan">
