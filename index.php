@@ -2,6 +2,11 @@
 session_start();
 require_once "koneksi.php";
 
+if (!isset($_SESSION['email'])) {
+    header ("Location: login.php");
+    exit;
+}
+
 $kategori = mysqli_query($koneksi, "SELECT id_kategori, nama_kategori FROM kategori ORDER BY nama_kategori ASC");
 
 $produk = mysqli_query(
