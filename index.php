@@ -86,6 +86,8 @@ function ikonKategori($nama) {
         <a href="produk.php">Produk</a>
         <a href="#kategori.php">Kategori</a>
         <a href="#about.php">Tentang</a>
+        <a href="logout.php"
+        onclick="return confirm('Yakin ingin logout dari Sealoved Store?')">Logout</a>
     </nav>
 
     <form class=search-form action="produk.php" method="get">
