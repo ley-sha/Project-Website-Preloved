@@ -4,7 +4,8 @@ require_once "koneksi.php";
 $pesan = "";
 
 if (isset($_POST['register'])) {
-    $nama = $_POST['nama'];
+    $nama = $_POST['nama_lengkap'];
+    $username = $_POST['username'];
     $email = $_POST['email'];
     $password = $_POST['password'];
     $no_hp = $_POST['no_hp'];
@@ -34,15 +35,20 @@ if (isset($_POST['register'])) {
             );
 
             $sql = "INSERT INTO users
-                    (nama, email, password, no_hp, alamat)
-                    VALUES (?, ?, ?, ?, ?)";
+                    (nama_lengkap, username, email, password, no_hp, alamat)
+                    VALUES (?, ?, ?, ?, ?, ?)";
 
             $stmt = mysqli_prepare($koneksi, $sql);
 
+            if (!$stmt) {
+                die("Query gagal: " . mysqli_error($koneksi));
+            }
+
             mysqli_stmt_bind_param(
                 $stmt,
-                "sssss",
+                "ssssss",
                 $nama,
+                $username,
                 $email,
                 $password_hash,
                 $no_hp,
@@ -174,9 +180,15 @@ if (isset($_POST['register'])) {
     <form method="POST">
 
         <label>Nama Lengkap</label>
-        <input type="text" name="nama"
+        <input type="text" name="nama_lengkap"
                placeholder="Masukkan nama lengkap"
                required>
+
+        <label>Username</label>
+        <input type="text" name="username"
+               placeholder="Masukkan username"
+               required>
+        
 
         <label>Email</label>
         <input type="email" name="email"
