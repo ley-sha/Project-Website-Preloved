@@ -151,7 +151,7 @@ function ikonKategori($nama) {
     <section class="product-section section-wrap" id="produk">
             <div class="section-heading">
                 <div>
-                    <h2>Produk Terlaris <span>♨</span></h2>
+                    <h2>Produk Terlaris</h2>
                     <p>Pilihan preloved spesial untuk melengkapi gayamu.</p>
                 </div>
                 <a href="produk.php" class="see-all">Lihat Semua ›</a>
