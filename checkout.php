@@ -32,24 +32,27 @@ if (!$produk) {
     <h1>Checkout Produk</h1>
 
     <div class="checkout-product">
-        <img src="img/<?= htmlspecialchars($produk['foto_produk']) ?>"
-        width="150">
+        <div class="product-image">
+            <img src="img/<?= htmlspecialchars($produk['foto_produk']) ?>">
+        </div>
+        
+        <div class="product-info">
+            <h3><?= htmlspecialchars($produk['nama_produk']) ?></h3>
+            <p class="desc"><?= htmlspecialchars($produk['deskripsi']) ?></p>
+            <p>Ukuran: <?= $produk['ukuran'] ?></p>
+            <p class="price">Harga: Rp <?= number_format($produk['harga'], 0, ',', '.') ?></p>
+            <p>Stok: <?= $produk['stok'] ?></p>
 
-        <h3><?= htmlspecialchars($produk['nama_produk']) ?></h3>
-        <p><?= htmlspecialchars($produk['deskripsi']) ?></p>
-        <p>Ukuran: <?= $produk['ukuran'] ?></p>
-        <p>Harga: Rp <?= number_format($produk['harga'], 0, ',', '.') ?></p>
-        <p>Stok: <?= $produk['stok'] ?></p>
-
-        <form action="proses_checkout.php" method="POST">
-            <input type="hidden" name="id_produk"
-                value="<?=  $produk['id_produk']?>">
-            <label>Jumlah:</label>
-            <input type="number" name="jumlah"
-                value="1" min="1"
-                max="<?= $produk['stok'] ?>">
-            <button type="submit">Konfirmasi Pesanan</button>
-        </form>
+            <form action="proses_checkout.php" method="POST">
+                <input type="hidden" name="id_produk"
+                    value="<?=  $produk['id_produk']?>">
+                <label>Jumlah:</label>
+                <input type="number" name="jumlah"
+                    value="1" min="1"
+                    max="<?= $produk['stok'] ?>">
+                <button type="submit">Konfirmasi Pesanan</button>
+            </form>
+        </div>
     </div>
 </body>
 </html>
