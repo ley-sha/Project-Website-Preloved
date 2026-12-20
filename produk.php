@@ -57,7 +57,7 @@ function e($value) {
         <a href="index.php">Beranda</a>
         <a class="active" href="produk.php">Produk</a>
         <a href="kategori.php">Kategori</a>
-        <a href="about.php">Tentang</a>
+        <a href="tentang.php">Tentang</a>
         <a href="logout.php"
         onclick="return confirm('Yakin ingin logout dari Sealoved Store?')">Logout</a>
     </nav>
@@ -86,6 +86,19 @@ function e($value) {
             <h1>Happy Shopping!</h1>
         </div>
     </section>
+
+    <?php if (isset($_SESSION['role']) && $_SESSION['role'] == 'Admin') { ?>
+
+    <section class="admin-section">
+            <!--KHUSUS ADMIN-->
+        <div class="btn-admin">
+            <a href="data-produk.php">Tampil Data Produk</a>
+            <a href="tambahbarang.php">Tambah Produk</a>
+        </div>
+    </section>
+
+    <?php } ?>
+
     <section class="product-section">
         <div class="product-grid">
             <?php if ($produk && mysqli_num_rows($produk) > 0): ?>
