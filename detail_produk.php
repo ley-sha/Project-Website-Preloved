@@ -33,22 +33,27 @@ if (!$produk) {
 
         h2 {
             color: #d94f83;
+            text-align: center;
         }
 
         img {
-            width: 100%;
+            display: block;
+            width: 50%;
             height: 250px;
             object-fit: cover;
             border-radius: 10px;
+            margin: 0 auto;
         }
 
         button {
+            display: block;
             background: #e875a0;
             color: white;
             padding: 10px;
             border: none;
             border-radius: 8px;
             cursor: pointer;
+            margin: 0 auto;
         }
 
         a {
@@ -64,7 +69,7 @@ if (!$produk) {
 
     <h2>Detail Produk ♡</h2>
 
-    <img src="<?php echo $produk['foto_produk']; ?>">
+    <img src="img/<?php echo $produk['foto_produk']; ?>">
 
     <h3><?php echo $produk['nama_produk']; ?></h3>
 
