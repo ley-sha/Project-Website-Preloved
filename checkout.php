@@ -50,8 +50,18 @@ if (!$produk) {
                 <input type="number" name="jumlah"
                     value="1" min="1"
                     max="<?= $produk['stok'] ?>">
+                <label>Metode Pembayaran:</label>
+                    <select name="metode_pembayaran" required>
+                        <option value="">-- Pilih Pembayaran --</option>
+                        <option value="Transfer Bank">Transfer Bank</option>
+                        <option value="QRIS">QRIS</option>
+                        <option value="COD">COD</option>
+                    </select>
                 <button type="submit">Konfirmasi Pesanan</button>
             </form>
+            <div class="button-back">
+                <a href="index.php">Kembali ke Beranda</a>
+            </div>
         </div>
     </div>
 </body>

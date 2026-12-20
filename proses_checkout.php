@@ -7,11 +7,6 @@ if($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
-if (!isset($_SESSION['id_user'])) {
-    header("Location: intex.php");
-    exit;
-}
-
 $id_user = (int) $_SESSION['id_user'];
 $id_produk = (int) ($_POST['id_produk'] ?? 0);
 $jumlah = (int) ($_POST['jumlah'] ?? 0); 
@@ -46,17 +41,23 @@ $harga = (int) $produk['harga'];
 $subtotal = $harga * $jumlah;
 $total_harga = $subtotal;
 
+$metode_pembayaran = $_POST['metode_pembayaran'] ?? '';
+
+if (!in_array($metode_pembayaran, ['Transfer Bank', 'QRIS', 'COD']))
+    die("Metode pembayaran tidak valid.");
+
 $query_transaksi = mysqli_prepare($koneksi,
     "INSERT INTO transaksi
      (id_user, total_harga, metode_pembayaran, status_transaksi)
-     VALUES (?, ?, 'Belum dipilih', 'Menunggu Pembayaran')"
+     VALUES (?, ?, ?, 'Menunggu Pembayaran')"
 );
 
 mysqli_stmt_bind_param(
     $query_transaksi,
-    "ii",
+    "iis",
     $id_user,
-    $total_harga
+    $total_harga,
+    $metode_pembayaran
 );
 
 if (!mysqli_stmt_execute($query_transaksi)) {
@@ -65,14 +66,12 @@ if (!mysqli_stmt_execute($query_transaksi)) {
 
 $id_transaksi = mysqli_insert_id($koneksi);
 
-$sql_detail = mysqli_prepare($koneksi,
+$query_detail = mysqli_prepare($koneksi,
     "INSERT INTO detail_transaksi
     (id_transaksi, id_produk, nama_produk,
     harga_satuan, jumlah, subtotal)
     VALUES (?, ?, ?, ?, ?, ?)"
 );
-
-$query_detail = mysqli_prepare($koneksi, $sql_detail);
 
 if (!$query_detail) {
     die("Query detail gagal: " . mysqli_error($koneksi));
@@ -94,8 +93,9 @@ if (!mysqli_stmt_execute($query_detail)) {
 }
 
 $query_stok = mysqli_prepare($koneksi,
-    "UPDATE produk SET stok = stok - ?,
-    status_produk = IF(stok - ? <= 0, 'Habis', 'Tersedia'
+    "UPDATE produk SET 
+    status_produk = IF(stok - ? <= 0, 'Habis', 'Tersedia'),
+    stok = stok - ?
     WHERE id_produk = ?"
 );
 

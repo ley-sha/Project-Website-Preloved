@@ -123,6 +123,24 @@ form button:hover {
     background: var(--pink-dark);
 }
 
+.button-back {
+    display: flex;
+    justify-content: center;
+    margin-top: 25px;
+}
+.button-back a {
+    color: #e76591;
+    padding: 10px 24px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 12px;
+    transition: 0.3s;
+}
+.button-back a:hover {
+    color: var(--pink-dark);
+    transform: scale(1.1);
+}
 @media (max-width: 600px) {
     .checkout-product {
         grid-template-columns: 1fr;
