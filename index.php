@@ -84,8 +84,8 @@ function ikonKategori($nama) {
     <nav class="nav" id="navMenu">
         <a class="active" href="index.php">Beranda</a>
         <a href="produk.php">Produk</a>
-        <a href="#kategori.php">Kategori</a>
-        <a href="#about.php">Tentang</a>
+        <a href="kategori.php">Kategori</a>
+        <a href="tentang.php">Tentang</a>
         <a href="logout.php"
         onclick="return confirm('Yakin ingin logout dari Sealoved Store?')">Logout</a>
     </nav>
