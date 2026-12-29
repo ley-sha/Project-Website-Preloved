@@ -100,7 +100,8 @@ function ikonKategori($nama) {
             <span class="cart-count"><?= $jumlah_keranjang ?></span> 
         </a>
         <?php if (isset($_SESSION['id_user'])): ?>
-                <a class="user-link" href="profil.php" aria-label="Akun"><img src="img/user.png"></a>
+                <a class="user-link" href="profil.php" aria-label="Akun">
+                    <img src="img/user.png" alt="Profil"></a>
             <?php else: ?>
                 <a class="user-link" href="login.php" aria-label="Login">
                     <img src="img/user.png" alt="Login">
@@ -187,7 +188,7 @@ function ikonKategori($nama) {
                                 </div>
                                 <div class="product-buttons">
                                     <a href="checkout.php?id=<?= (int)$item['id_produk'] ?>" class="product-buy">Beli Sekarang</a>
-                                    <a href="#" class="add-cart">Masukkan Keranjang</a>
+                                    <a href="keranjang.php" class="add-cart">Masukkan Keranjang</a>
                                 </div>
                         </article>
                     <?php endwhile; ?>

@@ -187,7 +187,7 @@ $total = 0;
 
             $id = (int) $id;
 
-            $query = mysqli_query($conn,
+            $query = mysqli_query($koneksi,
                 "SELECT * FROM produk WHERE id_produk = $id"
             );
 

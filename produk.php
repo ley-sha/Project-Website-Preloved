@@ -72,7 +72,9 @@ function e($value) {
             <span class="cart-count"><?= $jumlah_keranjang ?></span> 
         </a>
         <?php if (isset($_SESSION['id_user'])): ?>
-                <a class="user-link" href="akun.php" aria-label="Akun">♙</a>
+                <a class="user-link" href="profil.php" aria-label="Akun">
+                    <img src="img/user.png" alt="Profil">
+                </a>
             <?php else: ?>
                 <a class="user-link" href="login.php" aria-label="Login">
                     <img src="img/user.png" alt="Login">
