@@ -19,7 +19,7 @@ if (isset($_SESSION['id_user'])) {
     $id_user = (int) $_SESSION['id_user'];
     $q_keranjang = mysqli_query(
         $koneksi,
-        "SELECT COALESCE(SUM(jumlah), 0) AS total FROM keranjang WHERE id_user = $id_user"
+        "SELECT COUNT(*) AS total FROM keranjang WHERE id_user = $id_user"
     );
     if ($q_keranjang) {
         $data_keranjang = mysqli_fetch_assoc($q_keranjang);
@@ -125,7 +125,7 @@ function e($value) {
                                 </div>
                                 <div class="product-buttons">
                                     <a href="checkout.php?id=<?= (int)$item['id_produk'] ?>" class="product-buy">Beli Sekarang</a>
-                                    <a href="#" class="add-cart">Masukkan Keranjang</a>
+                                    <a href="keranjang.php?tambah=<?= (int)$item['id_produk']?>" class="add-cart">Masukkan Keranjang</a>
                                 </div>
                             </div>
                         </article>
