@@ -119,7 +119,7 @@ function labelStatus($status) {
                     <p class="user-name">
                         <?php echo htmlspecialchars($user['username']); ?>
                     </p>
-                    <a href="profil.php?halaman=akun" class="edit-profile">
+                    <a href="ubah_profil.php?id_user=<?= $_SESSION['id_user']; ?>" class="edit-profile">
                         ✎ Ubah Profil
                     </a>
                 </div>
@@ -209,6 +209,8 @@ function labelStatus($status) {
 
                 <?php if (count($daftar_pesanan) > 0) { ?>
                     <?php foreach ($daftar_pesanan as $pesanan) { ?>
+                     <a href="detail_transaksi.php?id=<?php echo $pesanan['id_transaksi']; ?>"
+                        class="order-link">
                         <div class="order-card">
                             <div class="order-header">
                                 <div>

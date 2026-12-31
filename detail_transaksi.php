@@ -125,7 +125,7 @@ $transaksi = mysqli_fetch_assoc($result);
         </div>
 
         <div class="button-group">
-            <a href="index.php" class="btn-back">Kembali ke Beranda</a>
+            <a href="profil.php" class="btn-back">Kembali</a>
         </div>
     </div>
     
