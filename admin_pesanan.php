@@ -9,14 +9,28 @@ if(!isset($_SESSION['id_user'])|| $_SESSION['role'] != 'Admin') {
 } 
 
 $query = mysqli_query($koneksi, "
-SELECT transaksi.id_transaksi,
-transaksi.tgl_transaksi,
-transaksi.total_harga,
-transaksi.metode_pembayaran,
-transaksi.status_transaksi,
-users.nama_lengkap
-FROM transaksi JOIN users ON transaksi.id_user = users.id_user
-ORDER BY transaksi.tgl_transaksi DESC");
+    SELECT
+        t.id_transaksi,
+        t.tgl_transaksi,
+        t.total_harga,
+        t.metode_pembayaran,
+        t.status_transaksi,
+        u.nama_lengkap,
+        GROUP_CONCAT(dt.nama_produk, ' (', dt.jumlah, ' pcs)' SEPARATOR ', ') AS nama_produk
+    FROM transaksi t
+    JOIN users u
+        ON t.id_user = u.id_user
+    LEFT JOIN detail_transaksi dt
+        ON t.id_transaksi = dt.id_transaksi
+    GROUP BY
+        t.id_transaksi,
+        t.tgl_transaksi,
+        t.total_harga,
+        t.metode_pembayaran,
+        t.status_transaksi,
+        u.nama_lengkap
+    ORDER BY t.tgl_transaksi DESC
+");
 
 if (!$query) {
     die("Query error: " . mysqli_error($koneksi));
@@ -38,6 +52,7 @@ if (!$query) {
             <th>ID Pesanan</th>
             <th>Nama Pembeli</th>
             <th>Tanggal</th>
+            <th>Produk</th>
             <th>Total Harga</th>
             <th>Pembayaran</th>
             <th>Status</th>
@@ -49,6 +64,7 @@ if (!$query) {
             <td><?= $data['id_transaksi']; ?></td>
             <td><?= htmlspecialchars($data['nama_lengkap']); ?></td>
             <td><?= $data['tgl_transaksi']; ?></td>
+            <td><?= htmlspecialchars($data['nama_produk'] ?? '-') ?></td>
             <td><?= number_format($data['total_harga']); ?></td>
             <td><?= htmlspecialchars($data['metode_pembayaran']); ?></td>
             <td><?= htmlspecialchars($data['status_transaksi']); ?></td>
