@@ -2,69 +2,83 @@
 session_start();
 require_once "koneksi.php";
 
-// Pastikan pengguna sudah login
 if (!isset($_SESSION['id_user'])) {
     header("Location: login.php");
     exit;
 }
 
 $id_user = (int) $_SESSION['id_user'];
-$pesan = "";
 
-// Fungsi untuk mengamankan teks
 function aman($teks) {
     return htmlspecialchars($teks ?? '', ENT_QUOTES, 'UTF-8');
 }
 
-// ===============================
-// TAMBAH PRODUK KE KERANJANG
-// ===============================
+// TAMBAH PRODUK
 if (isset($_GET['tambah'])) {
+
     $id_produk = (int) $_GET['tambah'];
 
-    // Cek produk dan stok
     $stmt = mysqli_prepare(
         $koneksi,
         "SELECT stok FROM produk WHERE id_produk = ?"
     );
+
+    if (!$stmt) {
+        die("Query produk gagal: " . mysqli_error($koneksi));
+    }
+
     mysqli_stmt_bind_param($stmt, "i", $id_produk);
     mysqli_stmt_execute($stmt);
+
     $hasil = mysqli_stmt_get_result($stmt);
     $produk = mysqli_fetch_assoc($hasil);
+
     mysqli_stmt_close($stmt);
 
     if ($produk && $produk['stok'] > 0) {
 
-        // Cek apakah produk sudah ada di keranjang
         $stmt = mysqli_prepare(
             $koneksi,
             "SELECT jumlah FROM keranjang
              WHERE id_user = ? AND id_produk = ?"
         );
+
+        if (!$stmt) {
+            die("Query keranjang gagal: " . mysqli_error($koneksi));
+        }
+
         mysqli_stmt_bind_param($stmt, "ii", $id_user, $id_produk);
         mysqli_stmt_execute($stmt);
+
         $hasil = mysqli_stmt_get_result($stmt);
         $data = mysqli_fetch_assoc($hasil);
+
         mysqli_stmt_close($stmt);
 
         if ($data) {
+
             if ($data['jumlah'] < $produk['stok']) {
+
                 $stmt = mysqli_prepare(
                     $koneksi,
                     "UPDATE keranjang
                      SET jumlah = jumlah + 1
                      WHERE id_user = ? AND id_produk = ?"
                 );
+
                 mysqli_stmt_bind_param($stmt, "ii", $id_user, $id_produk);
                 mysqli_stmt_execute($stmt);
                 mysqli_stmt_close($stmt);
             }
+
         } else {
+
             $stmt = mysqli_prepare(
                 $koneksi,
                 "INSERT INTO keranjang (id_user, id_produk, jumlah)
                  VALUES (?, ?, 1)"
             );
+
             mysqli_stmt_bind_param($stmt, "ii", $id_user, $id_produk);
             mysqli_stmt_execute($stmt);
             mysqli_stmt_close($stmt);
@@ -75,9 +89,7 @@ if (isset($_GET['tambah'])) {
     exit;
 }
 
-// ===============================
-// UPDATE JUMLAH PRODUK
-// ===============================
+// UPDATE JUMLAH
 if (isset($_POST['update'])) {
 
     if (isset($_POST['jumlah']) && is_array($_POST['jumlah'])) {
@@ -87,43 +99,46 @@ if (isset($_POST['update'])) {
             $id_produk = (int) $id_produk;
             $jumlah = (int) $jumlah;
 
-            if ($jumlah < 1) {
-                $jumlah = 1;
-            }
-
-            // Ambil stok produk
             $stmt = mysqli_prepare(
                 $koneksi,
                 "SELECT stok FROM produk WHERE id_produk = ?"
             );
+
             mysqli_stmt_bind_param($stmt, "i", $id_produk);
             mysqli_stmt_execute($stmt);
+
             $hasil = mysqli_stmt_get_result($stmt);
             $produk = mysqli_fetch_assoc($hasil);
+
             mysqli_stmt_close($stmt);
 
-            if ($produk) {
+            if ($produk && $produk['stok'] > 0) {
+
+                if ($jumlah < 1) {
+                    $jumlah = 1;
+                }
+
                 if ($jumlah > $produk['stok']) {
                     $jumlah = (int) $produk['stok'];
                 }
 
-                if ($jumlah > 0) {
-                    $stmt = mysqli_prepare(
-                        $koneksi,
-                        "UPDATE keranjang
-                         SET jumlah = ?
-                         WHERE id_user = ? AND id_produk = ?"
-                    );
-                    mysqli_stmt_bind_param(
-                        $stmt,
-                        "iii",
-                        $jumlah,
-                        $id_user,
-                        $id_produk
-                    );
-                    mysqli_stmt_execute($stmt);
-                    mysqli_stmt_close($stmt);
-                }
+                $stmt = mysqli_prepare(
+                    $koneksi,
+                    "UPDATE keranjang
+                     SET jumlah = ?
+                     WHERE id_user = ? AND id_produk = ?"
+                );
+
+                mysqli_stmt_bind_param(
+                    $stmt,
+                    "iii",
+                    $jumlah,
+                    $id_user,
+                    $id_produk
+                );
+
+                mysqli_stmt_execute($stmt);
+                mysqli_stmt_close($stmt);
             }
         }
     }
@@ -132,9 +147,7 @@ if (isset($_POST['update'])) {
     exit;
 }
 
-// ===============================
-// HAPUS PRODUK DARI KERANJANG
-// ===============================
+// HAPUS PRODUK
 if (isset($_GET['hapus'])) {
 
     $id_produk = (int) $_GET['hapus'];
@@ -153,40 +166,46 @@ if (isset($_GET['hapus'])) {
     exit;
 }
 
-// ===============================
 // AMBIL DATA KERANJANG
-// ===============================
 $stmt = mysqli_prepare(
     $koneksi,
     "SELECT
-        produk.id_produk,
-        produk.nama_produk,
-        produk.harga,
-        produk.foto_produk,
-        produk.stok,
-        keranjang.jumlah
-     FROM keranjang
-     INNER JOIN produk
-        ON keranjang.id_produk = produk.id_produk
-     WHERE keranjang.id_user = ?
-     ORDER BY produk.id_produk DESC"
+        p.id_produk,
+        p.nama_produk,
+        p.harga,
+        p.foto_produk,
+        p.stok,
+        k.jumlah
+     FROM keranjang k
+     INNER JOIN produk p
+        ON k.id_produk = p.id_produk
+     WHERE k.id_user = ?
+     ORDER BY p.id_produk DESC"
 );
+
+if (!$stmt) {
+    die("Gagal mengambil keranjang: " . mysqli_error($koneksi));
+}
 
 mysqli_stmt_bind_param($stmt, "i", $id_user);
 mysqli_stmt_execute($stmt);
+
 $hasil = mysqli_stmt_get_result($stmt);
 
 $daftar_keranjang = [];
 $total_harga = 0;
+$jumlah_item = 0;
 
 while ($row = mysqli_fetch_assoc($hasil)) {
+
     $daftar_keranjang[] = $row;
+
     $total_harga += $row['harga'] * $row['jumlah'];
+
+    $jumlah_item += $row['jumlah'];
 }
 
 mysqli_stmt_close($stmt);
-
-$jumlah_item = count($daftar_keranjang);
 ?>
 
 <!DOCTYPE html>
@@ -194,9 +213,21 @@ $jumlah_item = count($daftar_keranjang);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Keranjang Belanja | SeaLoved Store</title>
 
     <style>
+        :root {
+            --pink: #e76591;
+            --pink-dark: #cf4f7c;
+            --pink-soft: #fde8ef;
+            --pink-pale: #fff5f8;
+            --text: #56323d;
+            --muted: #8a7078;
+            --white: #fff;
+            --shadow: 0 5px 18px rgba(194, 104, 135, .10);
+        }
+
         * {
             margin: 0;
             padding: 0;
@@ -205,39 +236,8 @@ $jumlah_item = count($daftar_keranjang);
 
         body {
             font-family: Arial, sans-serif;
-            background: #fff8f8;
-            color: #333;
-        }
-
-        header {
-            background: #7b263d;
-            padding: 18px 8%;
-            color: white;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 15px;
-        }
-
-        header h2 {
-            font-size: 23px;
-        }
-
-        nav {
-            display: flex;
-            gap: 20px;
-            flex-wrap: wrap;
-        }
-
-        nav a {
-            color: white;
-            text-decoration: none;
-            font-size: 14px;
-        }
-
-        nav a:hover {
-            color: #f1d8c8;
+            background: var(--pink-pale);
+            color: var(--text);
         }
 
         .container {
@@ -251,36 +251,37 @@ $jumlah_item = count($daftar_keranjang);
         }
 
         .judul h1 {
-            color: #7b263d;
+            color: var(--pink-dark);
+            font-size: 30px;
             margin-bottom: 8px;
         }
 
         .judul p {
-            color: #777;
+            color: var(--muted);
         }
 
         .keranjang-box {
-            background: white;
-            border-radius: 12px;
+            background: var(--white);
+            border-radius: 14px;
             padding: 25px;
-            box-shadow: 0 3px 15px rgba(0,0,0,0.06);
+            box-shadow: var(--shadow);
         }
 
         .item {
             display: flex;
             align-items: center;
             gap: 20px;
-            padding: 18px 0;
-            border-bottom: 1px solid #eee;
+            padding: 20px 0;
+            border-bottom: 1px solid var(--pink-soft);
             flex-wrap: wrap;
         }
 
         .item img {
-            width: 105px;
-            height: 105px;
+            width: 110px;
+            height: 110px;
             object-fit: cover;
-            border-radius: 9px;
-            background: #f5eeee;
+            border-radius: 10px;
+            background: var(--pink-soft);
         }
 
         .detail {
@@ -289,31 +290,39 @@ $jumlah_item = count($daftar_keranjang);
         }
 
         .detail h3 {
-            color: #572235;
-            margin-bottom: 8px;
+            color: var(--text);
+            margin-bottom: 9px;
+            font-size: 18px;
         }
 
         .harga {
-            color: #8b304c;
+            color: var(--pink-dark);
             font-weight: bold;
         }
 
         .jumlah {
             display: flex;
             align-items: center;
-            gap: 8px;
-            margin-top: 12px;
+            gap: 10px;
+            margin-top: 13px;
         }
 
         .jumlah input {
             width: 65px;
-            padding: 8px;
-            border: 1px solid #ddd;
-            border-radius: 5px;
+            padding: 9px;
+            border: 1px solid #efc4d2;
+            border-radius: 6px;
+            outline: none;
+        }
+
+        .jumlah input:focus {
+            border-color: var(--pink);
         }
 
         .hapus {
-            color: #c0392b;
+            display: inline-block;
+            margin-top: 12px;
+            color: #d9536f;
             text-decoration: none;
             font-size: 14px;
         }
@@ -324,73 +333,79 @@ $jumlah_item = count($daftar_keranjang);
 
         .subtotal {
             font-weight: bold;
-            color: #7b263d;
-            min-width: 130px;
+            color: var(--pink-dark);
+            min-width: 140px;
         }
 
         .total {
             text-align: right;
             padding-top: 25px;
-            font-size: 19px;
-            color: #7b263d;
+            font-size: 18px;
+            color: var(--text);
         }
 
         .total strong {
-            font-size: 23px;
+            display: block;
+            margin-top: 8px;
+            font-size: 25px;
+            color: var(--pink-dark);
         }
 
         .tombol {
             display: inline-block;
-            padding: 11px 18px;
+            padding: 12px 20px;
             border: none;
-            border-radius: 6px;
+            border-radius: 7px;
             text-decoration: none;
             cursor: pointer;
             font-size: 14px;
+            font-weight: bold;
             margin-top: 20px;
+            transition: .2s;
         }
 
         .btn-update {
-            background: #e9d5c7;
-            color: #572235;
+            background: var(--pink-soft);
+            color: var(--text);
         }
 
-        .btn-belanja {
-            background: #7b263d;
-            color: white;
+        .btn-update:hover {
+            background: #f8d4e0;
+        }
+
+        .btn-belanja,
+        .btn-checkout {
+            background: var(--pink-dark);
+            color: var(--white);
+        }
+
+        .btn-belanja:hover,
+        .btn-checkout:hover {
+            background: var(--pink);
         }
 
         .btn-checkout {
-            background: #7b263d;
-            color: white;
             margin-left: 8px;
         }
 
         .kosong {
             text-align: center;
-            padding: 50px 15px;
+            padding: 55px 15px;
         }
 
         .kosong h2 {
-            color: #7b263d;
+            color: var(--pink-dark);
             margin-bottom: 12px;
         }
 
         .kosong p {
-            color: #777;
-        }
-
-        footer {
-            background: #7b263d;
-            color: white;
-            text-align: center;
-            padding: 20px;
-            margin-top: 60px;
+            color: var(--muted);
         }
 
         @media (max-width: 600px) {
             .container {
                 width: 92%;
+                margin-top: 30px;
             }
 
             .keranjang-box {
@@ -413,23 +428,15 @@ $jumlah_item = count($daftar_keranjang);
             .total {
                 text-align: left;
             }
+
+            .btn-checkout {
+                margin-left: 0;
+            }
         }
     </style>
 </head>
 
 <body>
-
-<header>
-    <h2>SeaLoved Store</h2>
-
-    <nav>
-        <a href="index.php">Beranda</a>
-        <a href="produk.php">Produk</a>
-        <a href="kategori.php">Kategori</a>
-        <a href="tentang.php">Tentang Kami</a>
-        <a href="keranjang.php">Keranjang (<?= $jumlah_item ?>)</a>
-    </nav>
-</header>
 
 <div class="container">
 
@@ -443,12 +450,17 @@ $jumlah_item = count($daftar_keranjang);
         <?php if (empty($daftar_keranjang)): ?>
 
             <div class="kosong">
-                <h2>Keranjang Masih Kosong</h2>
-                <p>Yuk, temukan produk preloved favoritmu!</p>
+
+                <h2>Keranjang Masih Kosong ♡</h2>
+
+                <p>
+                    Yuk, temukan produk preloved favoritmu!
+                </p>
 
                 <a href="produk.php" class="tombol btn-belanja">
                     Mulai Belanja
                 </a>
+
             </div>
 
         <?php else: ?>
@@ -466,23 +478,38 @@ $jumlah_item = count($daftar_keranjang);
                         ?>
 
                         <?php if ($foto): ?>
+
                             <img
                                 src="<?= aman($foto) ?>"
                                 alt="<?= aman($item['nama_produk']) ?>"
                             >
+
                         <?php else: ?>
-                            <img src="img/default.png" alt="Foto produk">
+
+                            <img
+                                src="img/default.png"
+                                alt="Foto produk"
+                            >
+
                         <?php endif; ?>
 
                         <div class="detail">
 
-                            <h3><?= aman($item['nama_produk']) ?></h3>
+                            <h3>
+                                <?= aman($item['nama_produk']) ?>
+                            </h3>
 
                             <p class="harga">
-                                Rp <?= number_format($item['harga'], 0, ',', '.') ?>
+                                Rp <?= number_format(
+                                    $item['harga'],
+                                    0,
+                                    ',',
+                                    '.'
+                                ) ?>
                             </p>
 
                             <div class="jumlah">
+
                                 <label>Jumlah:</label>
 
                                 <input
@@ -493,9 +520,8 @@ $jumlah_item = count($daftar_keranjang);
                                     max="<?= (int)$item['stok'] ?>"
                                     required
                                 >
-                            </div>
 
-                            <br>
+                            </div>
 
                             <a
                                 href="keranjang.php?hapus=<?= (int)$item['id_produk'] ?>"
@@ -508,12 +534,14 @@ $jumlah_item = count($daftar_keranjang);
                         </div>
 
                         <div class="subtotal">
+
                             Rp <?= number_format(
                                 $item['harga'] * $item['jumlah'],
                                 0,
                                 ',',
                                 '.'
                             ) ?>
+
                         </div>
 
                     </div>
@@ -531,18 +559,25 @@ $jumlah_item = count($daftar_keranjang);
             </form>
 
             <div class="total">
+
                 <p>Total Belanja</p>
 
                 <strong>
-                    Rp <?= number_format($total_harga, 0, ',', '.') ?>
+                    Rp <?= number_format(
+                        $total_harga,
+                        0,
+                        ',',
+                        '.'
+                    ) ?>
                 </strong>
+
             </div>
 
             <a href="produk.php" class="tombol btn-belanja">
                 Lanjut Belanja
             </a>
 
-            <a href="checkout.php" class="tombol btn-checkout">
+            <a href="checkout_keranjang.php" class="tombol btn-checkout">
                 Checkout
             </a>
 
@@ -551,10 +586,6 @@ $jumlah_item = count($daftar_keranjang);
     </div>
 
 </div>
-
-<footer>
-    <p>&copy; <?= date('Y') ?> SeaLoved Store. All Rights Reserved.</p>
-</footer>
 
 </body>
 </html>
