@@ -66,6 +66,38 @@ function ikonKategori($nama) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sealoved Store | Your One-Stop Shop for Pre-Loved Treasures</title>
     <link rel="stylesheet" href="css/style.css">
+    <style>
+       .category-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 32px;
+        }
+        .category-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            text-align: center;
+            text-decoration: none;
+            width: 140px;
+        }
+        .category-circle {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 12px;
+            flex-shrink: 0;
+        }
+        .category-label {
+            display: block;
+            width: 100%;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+        }
+    </style>
 </head>
 <body>
     
@@ -189,6 +221,7 @@ function ikonKategori($nama) {
                                     <a href="checkout.php?id=<?= (int)$item['id_produk'] ?>" class="product-buy">Beli Sekarang</a>
                                     <a href="keranjang.php?tambah=<?= (int)$item['id_produk']?>" class="add-cart">Masukkan Keranjang</a>
                                 </div>
+                            </div>
                         </article>
                     <?php endwhile; ?>
                 <?php else: ?>

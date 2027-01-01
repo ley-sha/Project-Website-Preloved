@@ -1,0 +1,369 @@
+
+:root {
+    --pink: #e76591;
+    --pink-dark: #cf4f7c;
+    --pink-soft: #fde8ef;
+    --pink-pale: #fff5f8;
+    --text: #56323d;
+    --muted: #8a7078;
+    --white: #fff;
+    --shadow: 0 5px 18px rgba(194, 104, 135, .10);
+}
+
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: var(--pink-pale);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+/* MAIN CONTENT */
+.main-content {
+    width: 100%;
+    padding: 35px;
+}
+
+/* HEADER */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.header h1 {
+    font-size: 28px;
+    color: var(--text);
+    margin-bottom: 8px;
+}
+
+.header p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.admin-info {
+    background: var(--pink-soft);
+    color: var(--pink-dark);
+    padding: 12px 22px;
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+/* CONTENT BOX */
+.content-box {
+    background: var(--white);
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+}
+
+.table-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    gap: 15px;
+}
+
+.table-header h2 {
+    font-size: 20px;
+    margin-bottom: 7px;
+}
+
+.table-header p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* BUTTON TAMBAH */
+.btn-add {
+    display: inline-block;
+    background: var(--pink);
+    color: var(--white);
+    border: none;
+    padding: 12px 18px;
+    border-radius: 7px;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.btn-add:hover {
+    background: var(--pink-dark);
+}
+
+/* TABLE */
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    min-width: 750px;
+    border-collapse: collapse;
+}
+
+thead {
+    background: var(--pink-soft);
+}
+
+th {
+    color: var(--pink-dark);
+    font-size: 14px;
+    font-weight: bold;
+}
+
+th, td {
+    padding: 15px 12px;
+    text-align: left;
+    border-bottom: 1px solid #f5e1e8;
+}
+
+td {
+    font-size: 14px;
+    color: var(--text);
+}
+
+tbody tr:hover {
+    background: #fff9fb;
+}
+
+/* GAMBAR PRODUK */
+td img {
+    width: 55px;
+    height: 55px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid var(--pink-soft);
+}
+
+/* STATUS PRODUK */
+.status {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 15px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.tersedia {
+    background: #e5f7eb;
+    color: #27864b;
+}
+
+.habis {
+    background: #ffe6e6;
+    color: #d34c4c;
+}
+
+/* TOMBOL EDIT DAN HAPUS */
+.btn-edit,
+.btn-delete {
+    display: inline-block;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 13px;
+    margin: 2px;
+    transition: .3s;
+}
+
+.btn-edit {
+    background: var(--pink-soft);
+    color: var(--pink-dark);
+}
+
+.btn-edit:hover {
+    background: var(--pink);
+    color: var(--white);
+}
+
+.btn-delete {
+    background: #ffe6e6;
+    color: #d34c4c;
+}
+
+.btn-delete:hover {
+    background: #d34c4c;
+    color: var(--white);
+}
+
+.form-delete {
+    display: inline-block;
+}
+
+/* FORM TAMBAH DAN EDIT */
+.form-container {
+    max-width: 600px;
+    width: calc(100% - 30px);
+    margin: 40px auto;
+    padding: 30px;
+    background: var(--white);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+}
+
+.form-container h1 {
+    font-size: 25px;
+    margin-bottom: 8px;
+    color: var(--text);
+}
+
+.form-container > p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+/* FORM LABEL */
+.form-container label {
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--text);
+    margin: 17px 0 8px;
+}
+
+/* INPUT */
+.form-container input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #eed5df;
+    border-radius: 7px;
+    outline: none;
+    font-size: 14px;
+    color: var(--text);
+    background: var(--white);
+    transition: .3s;
+}
+
+.form-container input:focus {
+    border-color: var(--pink);
+    box-shadow: 0 0 0 3px rgba(231, 101, 145, .10);
+}
+
+.form-container input[type="file"] {
+    background: var(--pink-pale);
+    cursor: pointer;
+}
+
+/* PREVIEW GAMBAR */
+.form-container img {
+    display: block;
+    width: 110px;
+    height: 110px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin: 10px 0;
+    border: 2px solid var(--pink-soft);
+}
+
+/* BUTTON SIMPAN */
+.form-container button.btn-add {
+    width: 100%;
+    margin-top: 25px;
+    padding: 13px;
+}
+
+/* BUTTON KEMBALI */
+.btn-cancel {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    color: var(--muted);
+    margin-top: 18px;
+    font-size: 14px;
+}
+
+.btn-cancel:hover {
+    color: var(--pink-dark);
+}
+
+/* ALERT */
+.alert {
+    background: var(--pink-soft);
+    color: var(--pink-dark);
+    padding: 13px 15px;
+    border-radius: 7px;
+    margin-bottom: 18px;
+    font-size: 14px;
+}
+
+/* DATA KOSONG */
+.empty {
+    text-align: center;
+    padding: 35px;
+    color: var(--muted);
+}
+
+/* RESPONSIVE TABLET */
+@media (max-width: 768px) {
+
+    .main-content {
+        padding: 20px;
+    }
+
+    .header {
+        gap: 15px;
+    }
+
+    .header h1 {
+        font-size: 23px;
+    }
+
+    .table-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .content-box {
+        padding: 18px;
+    }
+
+    .form-container {
+        margin: 20px auto;
+        padding: 22px;
+    }
+}
+
+/* RESPONSIVE HP */
+@media (max-width: 480px) {
+
+    .main-content {
+        padding: 12px;
+    }
+
+    .header h1 {
+        font-size: 20px;
+    }
+
+    .header p {
+        font-size: 12px;
+    }
+
+    .admin-info {
+        padding: 9px 13px;
+        font-size: 12px;
+    }
+
+    .content-box {
+        padding: 15px;
+    }
+
+    .form-container {
+        padding: 20px;
+    }
+}
