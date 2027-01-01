@@ -57,7 +57,7 @@ if (!$produk) {
         }
 
         a {
-            color: #d94f83;
+            color: #56323d;
             text-decoration: none;
         }
     </style>

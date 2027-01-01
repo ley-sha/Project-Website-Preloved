@@ -94,7 +94,7 @@ function e($value) {
     <section class="admin-section">
             <!--KHUSUS ADMIN-->
         <div class="btn-admin">
-            <a href="data-produk.php">Tampil Data Produk</a>
+            <a href="data_admin.php">Tampil Data Produk</a>
             <a href="tambahbarang.php">Tambah Produk</a>
             <a href="admin_pesanan.php">Kelola Pesanan</a>
         </div>
