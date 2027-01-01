@@ -12,6 +12,9 @@ if (isset($_POST['simpan'])) {
     $nama = $_POST['nama_produk'];
     $kategori = $_POST['id_kategori'];
     $harga = $_POST['harga'];
+    $ukuran = $_POST['ukuran'];
+    $kondisi = $_POST['kondisi'];
+    $status_produk = $_COOKIE['status_produk'] ?? 'Tersedia';
     $stok = $_POST['stok'];
     $deskripsi = $_POST['deskripsi'];
 
@@ -19,7 +22,7 @@ if (isset($_POST['simpan'])) {
     $tmp = $_FILES['gambar']['tmp_name'];
 
     if ($gambar != "") {
-        $folder = "uploads/";
+        $folder = "img/";
 
         if (!is_dir($folder)) {
             mkdir($folder, 0777, true);
@@ -34,13 +37,17 @@ if (isset($_POST['simpan'])) {
 
             $query = mysqli_prepare($conn,
                 "INSERT INTO produk
-                (nama_produk, id_kategori, harga, stok, deskripsi, gambar)
-                VALUES (?, ?, ?, ?, ?, ?)"
+                (nama_produk, id_kategori, harga, ukuran, kondisi, status_produk, stok, deskripsi, foto_produk)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)"
             );
 
+            if (!$query) {
+                die("Prepare gagal: " . mysqli_error($conn));
+            }
+
             mysqli_stmt_bind_param(
-                $query, "siiiss",
-                $nama, $kategori, $harga, $stok,
+                $query, "siisssiss",
+                $nama, $kategori, $harga, $ukuran, $kondisi, $status_produk, $stok,
                 $deskripsi, $nama_gambar
             );
 
@@ -168,6 +175,11 @@ if (isset($_POST['simpan'])) {
             <?php } ?>
 
         </select>
+        <label>Ukuran</label>
+        <input type="text" name="ukuran" required>
+
+        <label>Kondisi</label>
+        <input type="text" name="kondisi" required>
 
         <label>Harga</label>
         <input type="number" name="harga" min="0" required>
