@@ -176,7 +176,7 @@ function ikonKategori($nama) {
         <div class="category-list">
             <?php if ($kategori && mysqli_num_rows($kategori) > 0): ?>
                     <?php while ($kat = mysqli_fetch_assoc($kategori)): ?>
-                        <a class="category-item" href="produk.php?kategori=<?= (int)$kat['id_kategori'] ?>">
+                        <a class="category-item" href="kategori.php?kategori=<?= (int)$kat['id_kategori'] ?>">
                             <span class="category-circle"><?= e(ikonKategori($kat['nama_kategori'])) ?></span>
                             <span><?= e($kat['nama_kategori']) ?></span>
                         </a>
