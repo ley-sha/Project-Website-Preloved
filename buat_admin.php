@@ -9,7 +9,7 @@ $email = "admin@gmail.com";
 $password = password_hash("admin123", PASSWORD_DEFAULT);
 $no_hp = "081234567890";
 $alamat = "Alamat Administrator";
-$role = "admin";
+$role = "Admin";
 $tanggal_daftar = date("Y-m-d");
 
 // Cek apakah username sudah ada

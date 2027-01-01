@@ -87,8 +87,8 @@ if (!$produk) {
 
     <br><br>
 
-    <button onclick="alert('Silakan login untuk membeli produk!')">
-        Tambah ke Keranjang
+    <button><a href="keranjang.php">
+        Tambah ke Keranjang</a>
     </button>
 
 </div>
