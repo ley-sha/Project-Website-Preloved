@@ -19,7 +19,7 @@ if (isset($_SESSION['id_user'])) {
     $id_user = (int) $_SESSION['id_user'];
     $q_keranjang = mysqli_query(
         $koneksi,
-        "SELECT COALESCE(SUM(jumlah), 0) AS total FROM keranjang WHERE id_user = $id_user"
+        "SELECT COUNT(*) AS total FROM keranjang WHERE id_user = $id_user"
     );
     if ($q_keranjang) {
         $data_keranjang = mysqli_fetch_assoc($q_keranjang);
@@ -57,7 +57,9 @@ function e($value) {
         <a href="index.php">Beranda</a>
         <a class="active" href="produk.php">Produk</a>
         <a href="kategori.php">Kategori</a>
-        <a href="about.php">Tentang</a>
+        <a href="tentang.php">Tentang</a>
+        <a href="logout.php"
+        onclick="return confirm('Yakin ingin logout dari Sealoved Store?')">Logout</a>
     </nav>
 
     <form class=search-form action="produk.php" method="get">
@@ -70,7 +72,9 @@ function e($value) {
             <span class="cart-count"><?= $jumlah_keranjang ?></span> 
         </a>
         <?php if (isset($_SESSION['id_user'])): ?>
-                <a class="user-link" href="akun.php" aria-label="Akun">♙</a>
+                <a class="user-link" href="profil.php" aria-label="Akun">
+                    <img src="img/user.png" alt="Profil">
+                </a>
             <?php else: ?>
                 <a class="user-link" href="login.php" aria-label="Login">
                     <img src="img/user.png" alt="Login">
@@ -84,6 +88,19 @@ function e($value) {
             <h1>Happy Shopping!</h1>
         </div>
     </section>
+
+    <?php if (isset($_SESSION['role']) && $_SESSION['role'] == 'Admin') { ?>
+
+    <section class="admin-section">
+            <!--KHUSUS ADMIN-->
+        <div class="btn-admin">
+            <a href="data-produk.php">Tampil Data Produk</a>
+            <a href="tambahbarang.php">Tambah Produk</a>
+        </div>
+    </section>
+
+    <?php } ?>
+
     <section class="product-section">
         <div class="product-grid">
             <?php if ($produk && mysqli_num_rows($produk) > 0): ?>
@@ -108,7 +125,7 @@ function e($value) {
                                 </div>
                                 <div class="product-buttons">
                                     <a href="checkout.php?id=<?= (int)$item['id_produk'] ?>" class="product-buy">Beli Sekarang</a>
-                                    <a href="#" class="add-cart">Masukkan Keranjang</a>
+                                    <a href="keranjang.php?tambah=<?= (int)$item['id_produk']?>" class="add-cart">Masukkan Keranjang</a>
                                 </div>
                             </div>
                         </article>

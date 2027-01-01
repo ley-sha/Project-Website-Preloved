@@ -6,7 +6,6 @@ if (!isset($_SESSION['email'])) {
     header ("Location: login.php");
     exit;
 }
-
 $kategori = mysqli_query($koneksi, "SELECT id_kategori, nama_kategori FROM kategori ORDER BY nama_kategori ASC");
 
 $produk = mysqli_query(
@@ -84,8 +83,10 @@ function ikonKategori($nama) {
     <nav class="nav" id="navMenu">
         <a class="active" href="index.php">Beranda</a>
         <a href="produk.php">Produk</a>
-        <a href="#kategori.php">Kategori</a>
-        <a href="#about.php">Tentang</a>
+        <a href="kategori.php">Kategori</a>
+        <a href="tentang.php">Tentang</a>
+        <a href="logout.php"
+        onclick="return confirm('Yakin ingin logout dari Sealoved Store?')">Logout</a>
     </nav>
 
     <form class=search-form action="produk.php" method="get">
@@ -98,7 +99,8 @@ function ikonKategori($nama) {
             <span class="cart-count"><?= $jumlah_keranjang ?></span> 
         </a>
         <?php if (isset($_SESSION['id_user'])): ?>
-                <a class="user-link" href="akun.php" aria-label="Akun">♙</a>
+                <a class="user-link" href="profil.php" aria-label="Akun">
+                    <img src="img/user.png" alt="Profil"></a>
             <?php else: ?>
                 <a class="user-link" href="login.php" aria-label="Login">
                     <img src="img/user.png" alt="Login">
@@ -185,7 +187,7 @@ function ikonKategori($nama) {
                                 </div>
                                 <div class="product-buttons">
                                     <a href="checkout.php?id=<?= (int)$item['id_produk'] ?>" class="product-buy">Beli Sekarang</a>
-                                    <a href="#" class="add-cart">Masukkan Keranjang</a>
+                                    <a href="keranjang.php?tambah=<?= (int)$item['id_produk']?>" class="add-cart">Masukkan Keranjang</a>
                                 </div>
                         </article>
                     <?php endwhile; ?>

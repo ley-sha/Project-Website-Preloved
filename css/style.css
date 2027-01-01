@@ -596,3 +596,37 @@ a {
     font-size: 11px;
     color: #795b65;
 }
+
+@media (max-width: 950px) {
+    .header {
+        gap: 14px;
+    }
+    .brand {
+        min-width: auto;
+    }
+    .nav {
+        gap: 14px;
+    }
+    .nav a{
+        font-size: 12px;
+    }
+    .search-form {
+        width: 170px;
+    }
+    .hero {
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+    .product-grid {
+        gap: 12px;
+    }
+    .product-image {
+        height: 160px;
+    }
+    .benefit {
+        flex-direction: column;
+        text-align: center;
+        gap: 40px;
+    }
+
+}
