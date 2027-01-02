@@ -126,7 +126,7 @@ function e($value) {
                                 </div>
                                 <div class="product-buttons">
                                     <a href="checkout.php?id=<?= (int)$item['id_produk'] ?>" class="product-buy">Beli Sekarang</a>
-                                    <a href="#" class="add-cart">Masukkan Keranjang</a>
+                                    <a href="keranjang.php?tambah=<?= (int)$item['id_produk']?>" class="add-cart">Masukkan Keranjang</a>
                                 </div>
                             </div>
                         </article>

@@ -35,7 +35,6 @@ $total_harga = 0;
 $ada_masalah = false;
 
 while ($row = mysqli_fetch_assoc($result)) {
-
     $subtotal = $row['harga'] * $row['jumlah'];
     $row['subtotal'] = $subtotal;
 
@@ -92,17 +91,6 @@ function aman($teks) {
             font-family: Arial, sans-serif;
             background: var(--pink-pale);
             color: var(--text);
-        }
-
-        header {
-            background: var(--white);
-            padding: 20px 8%;
-            box-shadow: var(--shadow);
-        }
-
-        header h2 {
-            color: var(--pink-dark);
-            font-size: 24px;
         }
 
         .container {
@@ -298,10 +286,6 @@ function aman($teks) {
 </head>
 
 <body>
-
-<header>
-    <h2>♡ SeaLoved Store</h2>
-</header>
 
 <div class="container">
 
