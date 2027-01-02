@@ -47,6 +47,7 @@ if (!$query) {
 </head>
 <body>
     <h2>Kelola Pesanan</h2>
+    <a href="produk.php" class="back-button">Kembali</a>
     <table>
         <tr>
             <th>ID Pesanan</th>

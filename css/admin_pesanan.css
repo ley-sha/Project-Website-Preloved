@@ -29,6 +29,23 @@ h2 {
     text-align: center;
 }
 
+a {
+    display: inline-block;
+    margin-bottom: 20px;
+    padding: 8px 16px;
+    background: var(--pink);
+    color: var(--white);
+    text-decoration: none;
+    border-radius: 6px;
+    transition: 0.3s;
+    font-weight: bold;
+}
+
+a:hover {
+    background: var(--pink-dark);
+    transform: translateY(-2px);
+}
+
 table {
     width: 100%;
     border-collapse: collapse;
